@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>探索西班牙 · 旅游攻略</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --red:     #c0392b;
+      --yellow:  #e8a020;
+      --dark:    #1a1a2e;
+      --text:    #2c2c2c;
+      --muted:   #666;
+      --light:   #f8f6f2;
+      --white:   #ffffff;
+      --radius:  14px;
+      --shadow:  0 6px 28px rgba(0,0,0,0.10);
+      --shadow-hover: 0 12px 40px rgba(0,0,0,0.18);
+      --font-h:  'Playfair Display', Georgia, serif;
+      --font-b:  'Inter', system-ui, sans-serif;
+      --max-w:   1200px;
+      --section-pad: 90px 5%;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-b); color: var(--text); background: var(--white); line-height: 1.7; }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Utility ── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 5%; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-h);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-primary { background: var(--red); color: var(--white); }
+    .btn-primary:hover { background: #a93226; }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--dark); }
+
+    /* ── Navigation ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,26,46,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0 5%;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-h);
+      font-size: 1.35rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--yellow);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=1600&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    @media (max-width: 768px) {
+      .hero { background-attachment: scroll; }
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(26,26,46,0.72) 0%, rgba(192,57,43,0.45) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-family: var(--font-h);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero h1 em { color: var(--yellow); font-style: normal; }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: rgba(255,255,255,0.4);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── Cities ── */
+    .cities { padding: var(--section-pad); background: var(--light); }
+    .cities-header { text-align: center; margin-bottom: 56px; }
+    .cities-header .section-sub { margin: 0 auto; }
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .city-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .city-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+    .city-card-img { height: 220px; overflow: hidden; }
+    .city-card-img img { height: 100%; transition: transform 0.5s ease; }
+    .city-card:hover .city-card-img img { transform: scale(1.06); }
+    .city-card-body { padding: 24px; }
+    .city-card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .city-card-body h3 {
+      font-family: var(--font-h);
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .city-card-body p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+    .city-card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .city-card-link:hover { gap: 10px; }
+
+    /* ── Food ── */
+    .food { padding: var(--section-pad); }
+    .food-header { text-align: center; margin-bottom: 56px; }
+    .food-header .section-sub { margin: 0 auto; }
+    .food-list { display: flex; flex-direction: column; gap: 64px; }
+    .food-item {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+    .food-item:nth-child(even) { flex-direction: row-reverse; }
+    .food-img {
+      flex: 0 0 46%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 320px;
+    }
+    .food-img img { height: 100%; transition: transform 0.5s; }
+    .food-img:hover img { transform: scale(1.04); }
+    .food-text { flex: 1; }
+    .food-region {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+    .food-text h3 {
+      font-family: var(--font-h);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+    .food-text p { color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+    .food-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .food-tag {
+      background: var(--light);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    /* ── Tips ── */
+    .tips { padding: var(--section-pad); background: var(--dark); }
+    .tips-header { text-align: center; margin-bottom: 56px; }
+    .tips-header .section-label { color: var(--yellow); }
+    .tips-header .section-title { color: var(--white); }
+    .tips-header .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .tip-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .tip-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .tip-icon { font-size: 2rem; margin-bottom: 16px; }
+    .tip-card h4 {
+      font-family: var(--font-h);
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .tip-card p { font-size: 0.9rem; color: rgba(255,255,255,0.62); line-height: 1.7; }
+
+    /* ── Footer ── */
+    .footer {
+      background: #0f0f1e;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 40px 5%;
+      font-size: 0.88rem;
+    }
+    .footer-logo {
+      font-family: var(--font-h);
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--yellow); }
+    .footer p { margin-bottom: 6px; }
+    .footer-flag { font-size: 1.4rem; margin-bottom: 16px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .food-item, .food-item:nth-child(even) {
+        flex-direction: column;
+        gap: 28px;
+      }
+      .food-img { flex: none; width: 100%; height: 260px; }
+    }
+    @media (max-width: 768px) {
+      :root { --section-pad: 60px 5%; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.85rem; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 14px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">🇪🇸 探索<span>西班牙</span></a>
+      <ul class="nav-links">
+        <li><a href="#cities">热门城市</a></li>
+        <li><a href="#food">特色美食</a></li>
+        <li><a href="#tips">旅行贴士</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">✦ 2024 旅游攻略</div>
+      <h1>发现<em>西班牙</em>的灵魂</h1>
+      <p>从弗拉明戈的热情到阿尔罕布拉宫的静谧，<br>西班牙的每一处都是一首诗。</p>
+      <div class="hero-btns">
+        <a href="#cities" class="btn btn-primary">开始探索</a>
+        <a href="#tips" class="btn btn-outline">旅行贴士</a>
+      </div>
+    </div>
+    <div class="hero-scroll">向下滚动</div>
+  </section>
+
+  <!-- Cities -->
+  <section class="cities" id="cities">
+    <div class="container">
+      <div class="cities-header">
+        <span class="section-label">热门目的地</span>
+        <h2 class="section-title">不可错过的四座城市</h2>
+        <p class="section-sub">每座城市都有独特的个性，等待你去发现它的故事。</p>
+      </div>
+      <div class="cities-grid">
+
+        <div class="city-card">
+          <div class="city-card-img">
+            <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80" alt="马德里" loading="lazy" />
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-tag">首都 · 中部</div>
+            <h3>马德里</h3>
+            <p>普拉多博物馆、王宫、太阳门广场——艺术与皇室气息交织的欧洲名城。</p>
+            <a href="#tips" class="city-card-link">了解更多 →</a>
+          </div>
+        </div>
+
+        <div class="city-card">
+          <div class="city-card-img">
+            <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600&q=80" alt="巴塞罗那" loading="lazy" />
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-tag">加泰罗尼亚 · 东北</div>
+            <h3>巴塞罗那</h3>
+            <p>高迪的圣家堂与哥特区的石板路，地中海阳光下最有创意的城市。</p>
+            <a href="#tips" class="city-card-link">了解更多 →</a>
+          </div>
+        </div>
+
+        <div class="city-card">
+          <div class="city-card-img">
+            <img src="https://images.unsplash.com/photo-1559060017-445fb9722f2a?w=600&q=80" alt="塞维利亚" loading="lazy" />
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-tag">安达卢西亚 · 南部</div>
+            <h3>塞维利亚</h3>
+            <p>弗拉明戈的发源地，阿尔卡萨尔宫与大教堂诉说着摩尔人的辉煌历史。</p>
+            <a href="#tips" class="city-card-link">了解更多 →</a>
+          </div>
+        </div>
+
+        <div class="city-card">
+          <div class="city-card-img">
+            <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="格拉纳达" loading="lazy" />
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-tag">安达卢西亚 · 南部</div>
+            <h3>格拉纳达</h3>
+            <p>阿尔罕布拉宫俯瞰雪山，阿尔拜辛区的白色小巷让时光倒流至中世纪。</p>
+            <a href="#tips" class="city-card-link">了解更多 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Food -->
+  <section class="food" id="food">
+    <div class="container">
+      <div class="food-header">
+        <span class="section-label">特色美食</span>
+        <h2 class="section-title">用味蕾丈量西班牙</h2>
+        <p class="section-sub">西班牙料理是地中海饮食的精华，每一口都是阳光与热情的味道。</p>
+      </div>
+      <div class="food-list">
+
+        <div class="food-item">
+          <div class="food-img">
+            <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800&q=80" alt="海鲜饭" loading="lazy" />
+          </div>
+          <div class="food-text">
+            <div class="food-region">瓦伦西亚 · 国菜</div>
+            <h3>海鲜饭 Paella</h3>
+            <p>西班牙最具代表性的料理，藏红花染黄的米饭与新鲜海鲜完美融合。正宗的瓦伦西亚海鲜饭在铁锅底部会形成一层焦香的锅巴，当地人称之为"socarrat"，是整道菜的精华所在。</p>
+            <div class="food-tags">
+              <span class="food-tag">藏红花</span>
+              <span class="food-tag">海鲜</span>
+              <span class="food-tag">铁锅烹制</span>
+              <span class="food-tag">午餐首选</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <div class="food-img">
+            <img src="https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=800&q=80" alt="塔帕斯" loading="lazy" />
+          </div>
+          <div class="food-text">
+            <div class="food-region">全国 · 社交文化</div>
+            <h3>塔帕斯 Tapas</h3>
+            <p>西班牙独特的小食文化，一杯啤酒配上几碟小菜，是当地人下班后最惬意的社交方式。从橄榄、火腿到炸鱿鱼，每家酒吧都有自己的招牌塔帕斯，边走边吃是最地道的体验。</p>
+            <div class="food-tags">
+              <span class="food-tag">小食拼盘</span>
+              <span class="food-tag">伊比利亚火腿</span>
+              <span class="food-tag">社交文化</span>
+              <span class="food-tag">酒吧必点</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <div class="food-img">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80" alt="冷汤" loading="lazy" />
+          </div>
+          <div class="food-text">
+            <div class="food-region">安达卢西亚 · 夏日必备</div>
+            <h3>冷汤 Gazpacho</h3>
+            <p>安达卢西亚炎热夏日的救星，以新鲜番茄、黄瓜、甜椒和橄榄油打制而成的冷汤，清爽酸甜，营养丰富。在塞维利亚或格拉纳达的夏天，一碗冰镇冷汤是最完美的午餐开场。</p>
+            <div class="food-tags">
+              <span class="food-tag">番茄基底</span>
+              <span class="food-tag">冰镇享用</span>
+              <span class="food-tag">素食友好</span>
+              <span class="food-tag">夏季限定</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-item">
+          <div class="food-img">
+            <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=800&q=80" alt="吉拿棒" loading="lazy" />
+          </div>
+          <div class="food-text">
+            <div class="food-region">马德里 · 早餐经典</div>
+            <h3>吉拿棒 Churros</h3>
+            <p>酥脆的油炸面棒配上浓稠的热巧克力，是马德里人最爱的早餐或深夜小食。在马德里的老字号巧克力店，一份吉拿棒配巧克力酱的价格不超过5欧元，却是最地道的马德里体验。</p>
+            <div class="food-tags">
+              <span class="food-tag">油炸面棒</span>
+              <span class="food-tag">热巧克力</span>
+              <span class="food-tag">早餐首选</span>
+              <span class="food-tag">老少皆宜</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section class="tips" id="tips">
+    <div class="container">
+      <div class="tips-header">
+        <span class="section-label">旅行贴士</span>
+        <h2 class="section-title">出发前必读</h2>
+        <p class="section-sub">这些实用建议让你的西班牙之旅更顺畅、更精彩。</p>
+      </div>
+      <div class="tips-grid">
+
+        <div class="tip-card">
+          <div class="tip-icon">🌤️</div>
+          <h4>最佳旅行时间</h4>
+          <p>4–6月春季和9–10月秋季最为宜人，气候温和、人流适中。7–8月酷热且游客拥挤，建议避开。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🚄</div>
+          <h4>城市间交通</h4>
+          <p>AVE高铁连接马德里、巴塞罗那、塞维利亚等主要城市，速度快且准时。提前购票可享受大幅折扣。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🗣️</div>
+          <h4>语言小贴士</h4>
+          <p>西班牙语是官方语言，学几句基础问候语会让当地人倍感亲切。旅游区英语基本通用。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">💶</div>
+          <h4>预算参考</h4>
+          <p>中等预算每天约€60–120，含住宿、餐饮和景点门票。南部城市（塞维利亚、格拉纳达）比北部更实惠。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🛡️</div>
+          <h4>安全注意</h4>
+          <p>西班牙整体安全，但旅游区需注意扒手。随身包放前方，避免在人群中展示贵重物品。</p>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-icon">🍽️</div>
+          <h4>饮食文化</h4>
+          <p>西班牙人晚餐通常在21:00后开始，午餐是一天中最重要的一餐。午休时间（14:00–17:00）部分商店关门。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-flag">🇪🇸</div>
+    <div class="footer-logo">探索<span>西班牙</span></div>
+    <p>愿每一次旅行都成为难忘的故事</p>
+    <p style="margin-top:16px;font-size:0.78rem;">© 2024 西班牙旅游攻略 · 图片来源 Unsplash</p>
+  </footer>
+
+</body>
+</html>
